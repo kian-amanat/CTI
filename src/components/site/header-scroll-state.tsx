@@ -10,7 +10,21 @@ export function HeaderScrollState() {
     let lastY = window.scrollY;
     let ticking = false;
     const update = () => {
+      // while the slide-over menu is open the page is locked: whatever scroll still leaks through must not move the header
+      if (document.body.hasAttribute("data-scroll-locked")) {
+        header.dataset.hidden = "false";
+        lastY = window.scrollY;
+        ticking = false;
+        return;
+      }
       const y = window.scrollY;
+      // iOS rubber-banding reports positions past the top and bottom: not a real scroll direction
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (y < 0 || y > max) {
+        lastY = Math.min(Math.max(y, 0), max);
+        ticking = false;
+        return;
+      }
       const dy = y - lastY;
       header.dataset.scrolled = String(y > 8);
       // only flip state on a deliberate movement, so smooth-scroll's tiny final frames don't reset it

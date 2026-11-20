@@ -71,10 +71,16 @@ AddDefaultCharset UTF-8
   RewriteRule ^[^/]+/?$ /products/ [R=301,L]
 
   # old WordPress and shop machinery that has no page here: gone for good (410), so Google drops it quickly
-  RewriteRule ^(my-account|cart|checkout|compare|wishlist|become-seller|ps|preorder|wp-login\.php|xmlrpc\.php|wp-admin|wp-json|feed|category|tag|author)(/|$) - [G]
+  RewriteRule ^(my-account|cart|checkout|compare|wishlist|become-seller|ps|preorder|wp-login\.php|xmlrpc\.php|wp-admin|wp-json|feed|category|tag|author|wp-content|wp-includes|wp-old)(/|$) - [G]
   # old "?p=123", "?page_id=5", "?s=word" addresses of the home page
   RewriteCond %{QUERY_STRING} (^|&)(p|page_id|s|cat|tag)= [NC]
   RewriteRule ^$ /? [R=301,L]
+
+  # 2c) Hidden files and folders (.git, .env, .DS_Store...) are never served; /.well-known/ (SSL checks) stays open
+  RewriteRule (^|/)\.(?!well-known/) - [F]
+
+  # 2d) Product addresses that used to start with a brand name (nano-..., qbono-...) lost that prefix
+  RewriteRule ^products/(nano|qbono)-(.+)$ /products/$2 [R=301,L]
 
   # 3) /index.html and /folder/index.html are the same page as / and /folder/: send people and Google to the clean URL
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
@@ -125,6 +131,11 @@ ErrorDocument 410 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Content-Security-Policy: everything comes from this site itself (Next.js needs inline scripts/styles for its own
+  # start-up code). No third-party script, font, frame or form is allowed. If a tracker (Google Analytics...) is added
+  # later, add its address to script-src and connect-src here.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; manifest-src 'self'; worker-src 'self' blob:"
 
   # HSTS is off on purpose: browsers remember it, so turn it on only after https://chasbteyfiran.com has worked
   # (valid certificate, no mixed content) for a few days. Then remove the leading # from the next line.

@@ -35,3 +35,12 @@ export function InstagramIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** Simple chat-bubble mark for Bale (the Iranian messenger); not the official logo. */
+export function BaleIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M12 2.5c-5.25 0-9.5 3.8-9.5 8.5 0 2.5 1.2 4.7 3.1 6.3-.2 1.3-.8 2.5-1.6 3.4a.5.5 0 0 0 .5.8c1.9-.2 3.5-.9 4.7-1.8.9.2 1.8.3 2.8.3 5.25 0 9.5-3.8 9.5-8.5S17.25 2.5 12 2.5Z" />
+    </svg>
+  );
+}

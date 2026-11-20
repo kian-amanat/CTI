@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { XIcon } from "lucide-react";
+import { ChevronDownIcon, XIcon } from "lucide-react";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { isActive } from "@/components/site/nav-links";
 import { LogoMark } from "@/components/site/logo";
@@ -10,6 +10,7 @@ import { navLinks, siteConfig } from "@/config/site";
 import { cx } from "@/lib/cx";
 
 export type MenuCategory = { slug: string; name: string };
+export type MenuGroup = { id: string; name: string; items: MenuCategory[] };
 
 /**
  * The slide-over menu. mobile-nav.tsx loads it on demand: Radix Dialog and its animations are ~15 KB that
@@ -18,7 +19,7 @@ export type MenuCategory = { slug: string; name: string };
  * description and FAQ (about 6 KB gzipped) into this client chunk.
  *
  * Built for thumbs: the close button is as big as the menu button, the main pages are large rows and the many product
- * groups are chips that wrap, so they take a few lines instead of a long list.
+ * groups sit in three folding groups, so the menu stays short and the list never becomes a wall of chips.
  */
 export default function MobileNavSheet({
   open,
@@ -31,7 +32,7 @@ export default function MobileNavSheet({
   onOpenChange: (open: boolean) => void;
   /** The menu button: it gets the focus back when the menu closes */
   returnFocusTo: React.RefObject<HTMLElement | null>;
-  categories: MenuCategory[];
+  categories: MenuGroup[];
   children?: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -41,7 +42,7 @@ export default function MobileNavSheet({
       <SheetContent
         side="right"
         showCloseButton={false}
-        className="w-[88%] gap-0 bg-paper p-0"
+        className="w-[88%] gap-0 bg-paper p-0 data-[side=right]:h-dvh"
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           returnFocusTo.current?.focus();
@@ -87,21 +88,32 @@ export default function MobileNavSheet({
             })}
           </ul>
 
-          <p className="mt-6 mb-3 px-4 text-xs font-bold text-muted-foreground">دسته‌بندی‌ها</p>
-          <ul className="flex flex-wrap gap-2 px-1">
-            {categories.map((c) => (
-              <li key={c.slug}>
-                <Link
-                  href={`/categories/${c.slug}/`}
-                  prefetch={false}
-                  onClick={close}
-                  className="flex min-h-10 items-center rounded-full border border-ink/12 bg-card px-3.5 text-sm font-bold transition-[border-color,background-color] duration-300 ease-out hover:border-ink/35 hover:bg-paper-deep"
-                >
-                  {c.name}
-                </Link>
-              </li>
+          <p className="mt-6 mb-2 px-4 text-xs font-bold text-muted-foreground">دسته‌بندی‌ها</p>
+          <div className="space-y-2">
+            {categories.map((g) => (
+              <details key={g.id} className="group/acc rounded-2xl border border-ink/10 bg-card">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 [&::-webkit-details-marker]:hidden">
+                  <span className="flex-1 text-[0.95rem] font-bold">{g.name}</span>
+                  <span className="text-xs text-muted-foreground">{g.items.length.toLocaleString("fa-IR")}</span>
+                  <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-out group-open/acc:rotate-180" aria-hidden="true" />
+                </summary>
+                <ul className="border-t border-ink/10 p-1.5">
+                  {g.items.map((c) => (
+                    <li key={c.slug}>
+                      <Link
+                        href={`/categories/${c.slug}/`}
+                        prefetch={false}
+                        onClick={close}
+                        className="flex min-h-11 items-center rounded-xl px-3 text-sm font-bold transition-colors duration-300 ease-out hover:bg-paper-deep"
+                      >
+                        {c.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             ))}
-          </ul>
+          </div>
         </nav>
 
         <div className="grid gap-2 border-t border-ink/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{children}</div>

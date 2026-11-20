@@ -29,7 +29,7 @@ const manifestPath = path.join(root, "src/data/image-manifest.json");
 // Strings for the Open Graph image (keep in sync with src/config/site.ts)
 const HEADLINE = "چسب دوطرفه و\nنوار چسب صنعتی";
 const TAGLINE = "تهیه و عرضه برترین برندهای چسب دوطرفه";
-const BRANDS_LINE = "tesa | 3M | NANO | Lohmann | QUICK TAPE";
+const BRANDS_LINE = "tesa | Lohmann | 3M | NITTO | QUICK TAPE";
 
 const FONT = path.join(root, "node_modules/vazirmatn/fonts/ttf/Vazirmatn-Black.ttf");
 const FONT_MEDIUM = path.join(root, "node_modules/vazirmatn/fonts/ttf/Vazirmatn-Medium.ttf");

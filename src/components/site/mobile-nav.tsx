@@ -3,13 +3,13 @@
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { MenuIcon } from "lucide-react";
-import type { MenuCategory } from "@/components/site/mobile-nav-sheet";
+import type { MenuGroup } from "@/components/site/mobile-nav-sheet";
 
 // The slide-over menu (Radix Dialog + its animation) is only needed after a tap, so its code is fetched on demand
 // and never counts against the first load. The button itself is plain HTML.
 const MobileNavSheet = dynamic(() => import("@/components/site/mobile-nav-sheet"), { ssr: false });
 
-export function MobileNav({ categories, children }: { categories: MenuCategory[]; children?: React.ReactNode }) {
+export function MobileNav({ categories, children }: { categories: MenuGroup[]; children?: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [wanted, setWanted] = useState(false);
   const button = useRef<HTMLButtonElement>(null);

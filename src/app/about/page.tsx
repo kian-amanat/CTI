@@ -10,24 +10,9 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "درباره ما؛ تهیه و عرضه برترین برندهای چسب دوطرفه",
-  description: `${siteConfig.legalName}: تهیه و عرضه چسب دوطرفه و نوار چسب صنعتی از برندهای tesa، NANO، QUICK TAPE، 3M، Lohmann و NITTO؛ ${siteConfig.address.short}.`,
+  description: `${siteConfig.legalName}: تهیه و عرضه چسب دوطرفه و نوار چسب صنعتی از برندهای tesa، Lohmann، 3M، NITTO و QUICK TAPE؛ ${siteConfig.address.short}.`,
   path: "/about/",
 });
-
-/** Product lines listed in the overview page of the NANO catalog (no product pages here: price and availability by phone). */
-const nanoCatalogOthers = [
-  "وینیل و وینیل قابل چاپ (ORAJET، ORACAL، 3D JET، ST JET)",
-  "سلفون نصب ORAFOL",
-  "روزرنگ 3D CAL",
-  "شبرنگ اکریلیک NANO و شبرنگ لانه‌زنبوری ۳ ساله",
-  "شبرنگ ترافیکی ۷ و ۱۰ ساله (AVERY، 3M، ORAFOL)",
-  "چسب دوطرفه شاسی NANO",
-  "چسب دوطرفه فلکسو TESA",
-  "ترمز پله NANO",
-  "سنباده MIRKA و محصولات 3M",
-  "ورق اکریلیک (پلکسی‌گلاس)",
-  "دودی شیشه خودرو HONO FILM",
-];
 
 export default function AboutPage() {
   return (
@@ -72,7 +57,7 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="brands-title" className="grid gap-14 pb-16 sm:gap-16 sm:pb-28 lg:grid-cols-2 lg:gap-20 lg:pb-36">
+        <section aria-labelledby="brands-title" className="pb-16 sm:pb-28 lg:pb-36">
           <div>
             <h2 id="brands-title" data-split className="text-[1.75rem] font-black sm:text-4xl">
               برندها
@@ -88,22 +73,6 @@ export default function AboutPage() {
                   className={i < 4 ? "rounded-full bg-ink px-4 py-2 text-sm font-bold text-paper" : "rounded-full border border-ink/15 bg-card px-4 py-2 text-sm font-medium"}
                 >
                   {b}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 id="others-title" className="text-[1.75rem] font-black sm:text-4xl">
-              سایر محصولات کاتالوگ NANO
-            </h2>
-            <p className="mt-6 leading-9 text-muted-foreground">
-              کاتالوگ NANO علاوه بر چسب، محصولات دیگری هم معرفی کرده است. این موارد صفحه جداگانه ندارند؛ موجودی و قیمت را تلفنی بپرسید.
-            </p>
-            <ul className="mt-8 space-y-3.5">
-              {nanoCatalogOthers.map((p) => (
-                <li key={p} className="flex items-start gap-3 leading-8">
-                  <span className="mt-3.5 size-2 shrink-0 rounded-full bg-tape" aria-hidden="true" />
-                  {p}
                 </li>
               ))}
             </ul>

@@ -2,18 +2,9 @@
  * Every business detail the site shows lives here.
  *
  * Brand name, tagline and logo: the client's CTI logo files.
- * Phones, address and social handles: the back cover and footers of the printed NANO catalog.
- * CONFIRM: that NANO catalog belongs to the "بازرگانی چسب و شبرنگ استاندارد" company, so check with the
- * client that these contact details are CTI's own before launch.
- * Items marked CONFIRM should be double-checked with the client.
+ * Phone, WhatsApp, Bale, address and map pin: sent by the client (one mobile line serves all three).
+ * No email and no Instagram on purpose: the client has neither.
  */
-
-const phone = (national: string) => ({
-  /** shown on the page, Persian digits */
-  display: `۰۲۱-${national.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)])}`,
-  /** tel: link, international format */
-  tel: `+9821${national}`,
-});
 
 export const siteConfig = {
   /** Brand name as written in the client's logo: header, footer, installed-app name */
@@ -27,7 +18,7 @@ export const siteConfig = {
   /** The client's own tagline, printed on their logo card */
   tagline: "تهیه و عرضه برترین برندهای چسب دوطرفه",
   description:
-    "چسب طیف ایران (CTI): تهیه و عرضه برترین برندهای چسب دوطرفه و نوار چسب صنعتی؛ سلولزی، شیشه‌ای، فوم، ژله‌ای، آلومینیومی، برزنتی، کنفی و بسته‌بندی از برندهای tesa، NANO، 3M و Lohmann. استعلام قیمت روز تلفنی.",
+    "چسب طیف ایران (CTI): تهیه و عرضه برترین برندهای چسب دوطرفه و نوار چسب صنعتی؛ سلولزی، شیشه‌ای، فوم، ژله‌ای، آلومینیومی، برزنتی، کنفی و بسته‌بندی از برندهای tesa، Lohmann، 3M، NITTO و QUICK TAPE. استعلام قیمت روز تلفنی.",
   /** Canonical domain. Override with NEXT_PUBLIC_SITE_URL for staging builds. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://chasbteyfiran.com").replace(/\/$/, ""),
   /** Set NEXT_PUBLIC_NOINDEX=true on staging/preview deployments so they never get indexed. */
@@ -36,31 +27,31 @@ export const siteConfig = {
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
   locale: "fa_IR",
 
-  /** Landlines printed in the catalog. The first one is used for the main "call" buttons. */
-  phones: [phone("33532291"), phone("36619560"), phone("36058567")],
-  /** Mobile printed on the back cover next to "دبیرخانه بازرگانی چسب و شبرنگ استاندارد". */
-  mobile: { display: "۰۹۱۲-۹۵۱۷۳۶۷", tel: "+989129517367" },
-  /** CONFIRM: the catalog prints this mobile number but doesn't say it has WhatsApp. */
-  whatsapp: { display: "۰۹۱۲-۹۵۱۷۳۶۷", number: "989129517367" },
-  email: "info@chasbteyfiran.com",
+  /** The shop owner's own mobile (confirmed by the client). It is the only phone shown. */
+  phones: [] as { display: string; tel: string }[],
+  mobile: { display: "۰۹۱۲-۱۷۶-۴۹۸۰", tel: "+989121764980" },
+  /** Same number: the client confirmed it is on WhatsApp and Bale. */
+  whatsapp: { display: "۰۹۱۲-۱۷۶-۴۹۸۰", number: "989121764980" },
+  /** No public email and no Instagram: the client does not want them shown. */
+  email: undefined as string | undefined,
   address: {
-    street: "تهران، میدان امام خمینی، خیابان فردوسی، نبش کوچه باربد، مجتمع سیما، طبقه اول، پلاک ۴۲",
-    short: "تهران، میدان امام خمینی، خیابان فردوسی، مجتمع سیما",
+    street: "تهران، خیابان فردوسی جنوبی، بالاتر از خیابان سخایی، پلاک ۱۹۱، فروشگاه هنر",
+    short: "تهران، خیابان فردوسی جنوبی، بالاتر از سخایی، پلاک ۱۹۱",
     locality: "تهران",
     region: "استان تهران",
     country: "IR",
   },
-  /** CONFIRM: handles read from the catalog footer (camera icon = Instagram, paper-plane icon = Telegram). */
+  /** Link the client sent from Google Maps. */
+  mapUrl: "https://maps.app.goo.gl/tjLay8Yk5PhZmKJQ6",
   social: {
-    instagram: "https://instagram.com/nano_enk",
-    telegram: "https://t.me/standard_enk",
+    bale: "https://ble.ir/+989121764980",
   },
   /** Brands that appear in the client's catalogs and shop photos. Shown as text, no logos. */
-  brands: ["tesa", "NANO", "QUICK TAPE", "3M", "Lohmann", "NITTO", "KNAUF", "Qbono", "TOP TAPE"],
+  brands: ["tesa", "Lohmann", "3M", "NITTO", "QUICK TAPE", "KNAUF", "TOP TAPE"],
 } as const;
 
 /** Main number for call buttons and structured data */
-export const primaryPhone = siteConfig.phones[0];
+export const primaryPhone = siteConfig.mobile;
 
 /**
  * The person who built the site (footer credit). Hidden until `enabled` is true and the

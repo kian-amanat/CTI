@@ -313,3 +313,54 @@ body:has(main [data-cta="top"]) .contact-bar:not([data-ready]) {
     animation-delay: 0s !important;
   }
 }
+
+/* ---------- Open slide-over menu ----------
+   Radix locks the body, but iOS Safari still lets a swipe on the dimmed area (or on the menu's fixed header and
+   footer) scroll the page behind it, which slid the header in and out and moved the browser's toolbars. */
+html:has(body[data-scroll-locked]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+[data-slot="sheet-overlay"],
+[data-slot="sheet-content"] {
+  touch-action: none;
+}
+[data-slot="sheet-content"] nav {
+  touch-action: pan-y;
+}
+
+/* ---------- Search panel ----------
+   Opens out of the header's search button: a circular reveal that starts at the button (--ox/--oy are set in
+   search-dialog.tsx), while the panel settles from slightly smaller and the backdrop blurs in. The result rows
+   rise in one after another. Closing is a shorter fade. Radix keeps the nodes mounted until the exit animation ends. */
+.search-overlay[data-state="open"] { animation: search-overlay-in 0.45s ease-out both; }
+.search-overlay[data-state="closed"] { animation: search-overlay-out 0.2s ease-in both; }
+.search-panel { transform-origin: var(--ox, 50%) var(--oy, 0%); will-change: clip-path, transform, opacity; }
+.search-panel[data-state="open"] { animation: search-panel-in 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.search-panel[data-state="closed"] { animation: search-panel-out 0.22s ease-in both; }
+.search-item { animation: search-item-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes search-overlay-in {
+  from { opacity: 0; backdrop-filter: blur(0); }
+  to { opacity: 1; backdrop-filter: blur(6px); }
+}
+@keyframes search-overlay-out {
+  from { opacity: 1; backdrop-filter: blur(6px); }
+  to { opacity: 0; backdrop-filter: blur(0); }
+}
+@keyframes search-panel-in {
+  from { opacity: 0; transform: scale(0.9) translateY(-0.75rem); clip-path: circle(1.5rem at var(--ox, 50%) var(--oy, 0%)); filter: blur(6px); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: none; clip-path: circle(150vmax at var(--ox, 50%) var(--oy, 0%)); filter: none; }
+}
+@keyframes search-panel-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(0.97) translateY(-0.4rem); }
+}
+@keyframes search-item-in {
+  from { opacity: 0; transform: translateY(0.6rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-overlay[data-state], .search-panel[data-state], .search-item { animation-duration: 0.01ms; animation-delay: 0ms !important; }
+}

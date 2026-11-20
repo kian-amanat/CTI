@@ -47,8 +47,8 @@ export function Hero() {
             </h1>
 
             <p className="mt-5 max-w-xl text-[0.95rem] leading-8 text-paper/65 sm:mt-6 sm:text-base">
-              از چسب دوطرفه سلولزی، شیشه‌ای، فوم و ژله‌ای تا نوار چسب‌های آلومینیومی، برزنتی، کنفی و بسته‌بندی؛ از برندهای tesa،
-              NANO، 3M و Lohmann، با ابعاد مشخص برای هر محصول. قیمت روز را تلفنی بپرسید.
+              از چسب دوطرفه سلولزی، شیشه‌ای، فوم و ژله‌ای تا نوار چسب‌های آلومینیومی، برزنتی، کنفی و بسته‌بندی؛ از برندهای tesa، Lohmann،
+              3M، NITTO و QUICK TAPE، با ابعاد مشخص برای هر محصول. قیمت روز را تلفنی بپرسید.
             </p>
 
             {/* data-cta="top": the phone bottom bar stays out of sight while these buttons are on screen */}

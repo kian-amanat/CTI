@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
+import { MapPinIcon, PhoneIcon } from "lucide-react";
 import { developer, navLinks, siteConfig } from "@/config/site";
 import { categories } from "@/data/categories";
 import { Logo } from "@/components/site/logo";
-import { InstagramIcon, TelegramIcon, WhatsAppIcon } from "@/components/site/brand-icons";
+import { BaleIcon, WhatsAppIcon } from "@/components/site/brand-icons";
 import { DeveloperCreditLazy } from "@/components/site/developer-credit-lazy";
 import { currentFaYear, mapLinks, whatsappHref } from "@/lib/format";
 
@@ -22,8 +22,7 @@ export function Footer() {
           </p>
           <ul className="mt-6 flex gap-2" aria-label="شبکه‌های اجتماعی">
             {[
-              { href: siteConfig.social.instagram, label: "اینستاگرام", Icon: InstagramIcon },
-              { href: siteConfig.social.telegram, label: "تلگرام", Icon: TelegramIcon },
+              { href: siteConfig.social.bale, label: "بله", Icon: BaleIcon },
               { href: whatsappHref(), label: "واتساپ", Icon: WhatsAppIcon },
             ].map(({ href, label, Icon }) => (
               <li key={label}>
@@ -80,13 +79,6 @@ export function Footer() {
             <div className="flex gap-3">
               <PhoneIcon className="mt-3.5 size-4 shrink-0 text-tape lg:mt-1" />
               <ul className="lg:space-y-1">
-                {siteConfig.phones.map((p) => (
-                  <li key={p.tel}>
-                    <a href={`tel:${p.tel}`} data-track="call" data-track-label="footer" className="block py-2.5 transition-colors duration-300 ease-out hover:text-paper lg:py-0" dir="ltr">
-                      {p.display}
-                    </a>
-                  </li>
-                ))}
                 <li>
                   <a href={`tel:${siteConfig.mobile.tel}`} data-track="call" data-track-label="footer-mobile" className="block py-2.5 transition-colors duration-300 ease-out hover:text-paper lg:py-0" dir="ltr">
                     {siteConfig.mobile.display}
@@ -94,12 +86,6 @@ export function Footer() {
                 </li>
               </ul>
             </div>
-            <p className="flex gap-3">
-              <MailIcon className="mt-1 size-4 shrink-0 text-tape" />
-              <a href={`mailto:${siteConfig.email}`} className="inline-block py-2 transition-colors duration-300 ease-out hover:text-paper lg:py-0" dir="ltr">
-                {siteConfig.email}
-              </a>
-            </p>
           </address>
         </div>
       </div>

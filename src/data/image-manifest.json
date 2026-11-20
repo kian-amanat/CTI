@@ -19,26 +19,6 @@
     "color": "#b83838",
     "hash": "cff50dfc"
   },
-  "products/nano-aluminum-mesh-tape-170-micron": {
-    "width": 488,
-    "height": 488,
-    "sizes": [
-      360,
-      488
-    ],
-    "color": "#c8c8c8",
-    "hash": "ff7d5174"
-  },
-  "products/nano-aluminum-foil-tape-50-micron": {
-    "width": 500,
-    "height": 500,
-    "sizes": [
-      360,
-      500
-    ],
-    "color": "#985858",
-    "hash": "ec749be1"
-  },
   "products/nano-double-sided-foam-tape": {
     "width": 640,
     "height": 640,
@@ -555,5 +535,46 @@
     ],
     "color": "#984848",
     "hash": "6220be23"
+  },
+  "products/aluminum-foil-tape-50-micron": {
+    "width": 470,
+    "height": 470,
+    "sizes": [
+      360,
+      470
+    ],
+    "color": "#481808",
+    "hash": "c54c6e04"
+  },
+  "products/aluminum-mesh-tape-170-micron": {
+    "width": 500,
+    "height": 500,
+    "sizes": [
+      360,
+      500
+    ],
+    "color": "#d8d8d8",
+    "hash": "24acf82a"
+  },
+  "products/lohmann-duploflex-5-4-cliche-tape": {
+    "width": 408,
+    "height": 408,
+    "sizes": [
+      360,
+      408
+    ],
+    "color": "#f8f8f8",
+    "hash": "342f3921"
+  },
+  "gallery/lohmann-duploflex-box-label": {
+    "width": 586,
+    "height": 586,
+    "sizes": [
+      360,
+      480,
+      586
+    ],
+    "color": "#d8b888",
+    "hash": "206e7298"
   }
 }

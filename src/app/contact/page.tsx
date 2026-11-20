@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { MailIcon, MapPinIcon, NavigationIcon, PhoneIcon } from "lucide-react";
+import { MapPinIcon, NavigationIcon, PhoneIcon } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { PageBreadcrumbs } from "@/components/site/page-breadcrumbs";
 import { CallButton, WhatsAppButton } from "@/components/site/contact-buttons";
-import { InstagramIcon, TelegramIcon, WhatsAppIcon } from "@/components/site/brand-icons";
+import { BaleIcon, WhatsAppIcon } from "@/components/site/brand-icons";
 import { mapLinks, whatsappHref } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,19 +14,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const cards = [
-  ...siteConfig.phones.map((p, i) => ({
-    title: `تلفن ${["اول", "دوم", "سوم"][i]}`,
-    value: p.display,
-    href: `tel:${p.tel}`,
-    Icon: PhoneIcon,
-    ltr: true,
-    track: "call",
-  })),
   { title: "موبایل", value: siteConfig.mobile.display, href: `tel:${siteConfig.mobile.tel}`, Icon: PhoneIcon, ltr: true, track: "call" },
   { title: "واتساپ", value: siteConfig.whatsapp.display, href: whatsappHref(), Icon: WhatsAppIcon, ltr: true, track: "whatsapp" },
-  { title: "تلگرام", value: "@standard_enk", href: siteConfig.social.telegram, Icon: TelegramIcon, ltr: true, track: "telegram" },
-  { title: "اینستاگرام", value: "@nano_enk", href: siteConfig.social.instagram, Icon: InstagramIcon, ltr: true, track: "instagram" },
-  { title: "ایمیل", value: siteConfig.email, href: `mailto:${siteConfig.email}`, Icon: MailIcon, ltr: true, track: undefined },
+  { title: "بله", value: siteConfig.mobile.display, href: siteConfig.social.bale, Icon: BaleIcon, ltr: true, track: "bale" },
 ];
 
 export default function ContactPage() {

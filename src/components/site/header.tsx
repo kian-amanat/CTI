@@ -1,12 +1,17 @@
 import { Logo } from "@/components/site/logo";
 import { NavLinks } from "@/components/site/nav-links";
+import { SearchButton } from "@/components/site/search-button";
 import { MobileNav } from "@/components/site/mobile-nav";
 import { CallButton, WhatsAppButton } from "@/components/site/contact-buttons";
 import { HeaderScrollState } from "@/components/site/header-scroll-state";
-import { categories } from "@/data/categories";
+import { categoriesByGroup, groups } from "@/data/categories";
 
 // only what the menu shows, so the full category data never travels with the client code
-const menuCategories = categories.map(({ slug, name }) => ({ slug, name }));
+const menuCategories = groups.map((g) => ({
+  id: g.id,
+  name: g.name,
+  items: categoriesByGroup(g.id).map(({ slug, name }) => ({ slug, name })),
+}));
 
 export function Header() {
   return (
@@ -26,6 +31,7 @@ export function Header() {
           <NavLinks />
         </nav>
         <div className="flex items-center gap-2">
+          <SearchButton />
           <CallButton className="hidden h-10 sm:inline-flex" trackLabel="header" />
           <MobileNav categories={menuCategories}>
             <CallButton className="w-full" trackLabel="mobile-menu" showNumber />

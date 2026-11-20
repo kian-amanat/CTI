@@ -24,10 +24,7 @@ export function absoluteUrl(path = "/") {
   return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-/**
- * The client hasn't given a map pin yet, so navigation links search by address instead of
- * pointing at invented coordinates. Replace with exact pins once the client sends them.
- */
+/** The pin the client sent from Google Maps. */
 export const mapLinks = {
-  google: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${siteConfig.address.short}، پلاک ۴۲`)}`,
+  google: siteConfig.mapUrl,
 };

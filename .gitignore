@@ -43,3 +43,5 @@ next-env.d.ts
 # downloaded source photos
 /.cache
 !.env.example
+*.zip
+/deploy-parts/
