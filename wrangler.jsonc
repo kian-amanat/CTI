@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers (static assets) config for the DEMO deployment.
+  // The site is a plain static export (`next build` writes ./out), so Cloudflare only has to serve those files:
+  // no OpenNext adapter and no server code. Deploy command: `npx wrangler deploy`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cti",
+  "compatibility_date": "2026-11-18",
+  "assets": {
+    "directory": "./out",
+    // /products/x/ -> out/products/x/index.html (the export uses trailing slashes)
+    "html_handling": "auto-trailing-slash",
+    // unknown addresses get the branded out/404.html with a real 404 status
+    "not_found_handling": "404-page"
+  }
+}
