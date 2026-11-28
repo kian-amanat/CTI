@@ -18,7 +18,7 @@ export function businessLd() {
     url: absoluteUrl("/"),
     logo: absoluteUrl("/icon-512.png"),
     image: absoluteUrl("/og/default.jpg"),
-    telephone: siteConfig.mobile.tel,
+    telephone: [...siteConfig.phones.map((p) => p.tel), siteConfig.mobile.tel],
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.street,
@@ -28,6 +28,7 @@ export function businessLd() {
     },
     areaServed: { "@type": "Country", name: "Iran" },
     contactPoint: [
+      ...siteConfig.phones.map((p) => ({ "@type": "ContactPoint", telephone: p.tel, contactType: "sales", availableLanguage: ["fa"] })),
       { "@type": "ContactPoint", telephone: siteConfig.mobile.tel, contactType: "sales", availableLanguage: ["fa"] },
     ],
     sameAs: Object.values(siteConfig.social),

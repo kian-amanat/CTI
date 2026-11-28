@@ -27,8 +27,11 @@ export const siteConfig = {
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
   locale: "fa_IR",
 
-  /** The shop owner's own mobile (confirmed by the client). It is the only phone shown. */
-  phones: [] as { display: string; tel: string }[],
+  /** The store's landlines (sent by the client). The first one is behind every "call" button; the mobile serves WhatsApp and Bale. */
+  phones: [
+    { display: "۰۲۱-۳۳۹۵۱۷۰۸", tel: "+982133951708" },
+    { display: "۰۲۱-۳۳۹۴۷۹۰۴", tel: "+982133947904" },
+  ],
   mobile: { display: "۰۹۱۲-۱۷۶-۴۹۸۰", tel: "+989121764980" },
   /** Same number: the client confirmed it is on WhatsApp and Bale. */
   whatsapp: { display: "۰۹۱۲-۱۷۶-۴۹۸۰", number: "989121764980" },
@@ -51,7 +54,8 @@ export const siteConfig = {
 } as const;
 
 /** Main number for call buttons and structured data */
-export const primaryPhone = siteConfig.mobile;
+/** The number behind every "call" button: the store's first landline, not the owner's own mobile. */
+export const primaryPhone = siteConfig.phones[0];
 
 /**
  * The person who built the site (footer credit). Hidden until `enabled` is true and the

@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const cards = [
+  ...siteConfig.phones.map((p, i) => ({ title: `تلفن فروشگاه ${["اول", "دوم"][i] ?? ""}`, value: p.display, href: `tel:${p.tel}`, Icon: PhoneIcon, ltr: true, track: "call" })),
   { title: "موبایل", value: siteConfig.mobile.display, href: `tel:${siteConfig.mobile.tel}`, Icon: PhoneIcon, ltr: true, track: "call" },
   { title: "واتساپ", value: siteConfig.whatsapp.display, href: whatsappHref(), Icon: WhatsAppIcon, ltr: true, track: "whatsapp" },
   { title: "بله", value: siteConfig.mobile.display, href: siteConfig.social.bale, Icon: BaleIcon, ltr: true, track: "bale" },

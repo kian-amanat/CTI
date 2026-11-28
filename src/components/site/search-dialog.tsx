@@ -6,7 +6,7 @@ import { Dialog } from "radix-ui";
 import { SearchIcon, XIcon } from "lucide-react";
 import { normalizeFa } from "@/lib/search-text";
 import { cx } from "@/lib/cx";
-import { siteConfig } from "@/config/site";
+import { primaryPhone } from "@/config/site";
 
 type Entry = { type: "p" | "c"; title: string; sub: string; path: string; thumb: string; text: string; norm: string };
 
@@ -215,8 +215,8 @@ export default function SearchDialog({
                     <p className="mt-2 text-sm leading-7 text-muted-foreground">
                       کلمهٔ ساده‌تری امتحان کنید (مثلاً «برزنتی» یا «دوطرفه») یا مستقیم با ما تماس بگیرید:
                     </p>
-                    <a href={`tel:${siteConfig.mobile.tel}`} dir="ltr" className="mt-3 inline-flex min-h-11 items-center font-bold text-tape-deep">
-                      {siteConfig.mobile.display}
+                    <a href={`tel:${primaryPhone.tel}`} dir="ltr" className="mt-3 inline-flex min-h-11 items-center font-bold text-tape-deep">
+                      {primaryPhone.display}
                     </a>
                   </div>
                 )}

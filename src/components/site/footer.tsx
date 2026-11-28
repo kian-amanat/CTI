@@ -79,6 +79,13 @@ export function Footer() {
             <div className="flex gap-3">
               <PhoneIcon className="mt-3.5 size-4 shrink-0 text-tape lg:mt-1" />
               <ul className="lg:space-y-1">
+                {siteConfig.phones.map((p) => (
+                  <li key={p.tel}>
+                    <a href={`tel:${p.tel}`} data-track="call" data-track-label="footer" className="block py-2.5 transition-colors duration-300 ease-out hover:text-paper lg:py-0" dir="ltr">
+                      {p.display}
+                    </a>
+                  </li>
+                ))}
                 <li>
                   <a href={`tel:${siteConfig.mobile.tel}`} data-track="call" data-track-label="footer-mobile" className="block py-2.5 transition-colors duration-300 ease-out hover:text-paper lg:py-0" dir="ltr">
                     {siteConfig.mobile.display}
