@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 import { homeFaq } from "@/data/home";
 import { products } from "@/data/products";
 import { Hero } from "@/components/home/hero";
+import { ClicheSpotlight } from "@/components/home/cliche-spotlight";
 import { CategoriesGrid } from "@/components/home/categories-grid";
 import { FeaturedProducts } from "@/components/home/featured-products";
 import { WhyUs } from "@/components/home/why-us";
@@ -27,6 +28,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <ClicheSpotlight />
       <CategoriesGrid />
       <FeaturedProducts />
       <WhyUs />

@@ -7,6 +7,8 @@ import { productPath } from "@/lib/jsonld";
 import { cn } from "@/lib/utils";
 import { bidi } from "@/lib/bidi";
 
+const FULL_SUMMARY = 135;
+
 export function ProductCard({
   product,
   className,
@@ -25,6 +27,8 @@ export function ProductCard({
 } & React.HTMLAttributes<HTMLElement>) {
   const category = getCategory(product.category);
   const chips = product.chips;
+  // short descriptions (the client's own wording) are always shown in full; only the long catalogue ones are cut
+  const clamp = product.summary.length > FULL_SUMMARY;
 
   if (variant === "overlay") {
     return (
@@ -51,7 +55,7 @@ export function ProductCard({
               {bidi(product.name)}
             </Link>
           </Heading>
-          <p className="mt-2 line-clamp-2 text-sm leading-7 text-paper/80">{bidi(product.summary)}</p>
+          <p className={cn("mt-2 text-sm leading-7 text-paper/80", clamp && "line-clamp-3")}>{bidi(product.summary)}</p>
           <div className="mt-5 flex items-end justify-between gap-3">
             <ul className="flex flex-wrap gap-1.5" aria-label="مشخصات کلیدی">
               {chips.map((c) => (
@@ -69,7 +73,7 @@ export function ProductCard({
 
   /*
    * Phones show these two to a row, so below `sm` the card is compact: no group label on the photo (the page already
-   * says which group it is in), no summary, one spec chip and no arrow. The whole card is the link either way.
+   * says which group it is in), a short summary in small type, one spec chip and no arrow. The whole card is the link either way.
    */
   return (
     <article
@@ -95,7 +99,7 @@ export function ProductCard({
             {bidi(product.name)}
           </Link>
         </Heading>
-        <p className="mt-2 line-clamp-2 text-sm leading-7 text-muted-foreground max-sm:hidden">{bidi(product.summary)}</p>
+        <p className={cn("mt-1.5 text-xs leading-6 text-muted-foreground sm:mt-2 sm:text-sm sm:leading-7", clamp && "line-clamp-4 sm:line-clamp-3")}>{bidi(product.summary)}</p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-3 sm:pt-4">
           <ul className="flex flex-wrap gap-1.5" aria-label="مشخصات کلیدی">
             {chips.map((c, i) => (

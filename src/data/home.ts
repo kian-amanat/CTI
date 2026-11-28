@@ -34,19 +34,19 @@ export const applications = [
     title: "بسته‌بندی و حمل",
     text: "چسب کریستال، برزنتی و کنفی برای بسته‌بندی‌های عمومی و سنگین",
     category: "packaging-tape",
-    image: "products/nano-crystal-packaging-tape",
+    image: "products/crystal-packaging-tape",
   },
   {
     title: "خودرو",
     text: "چسب دوطرفه فوم زه خودرو برای چسباندن زه و سطوح ناصاف",
     category: "double-sided-foam-tape",
-    image: "products/gergonne-car-trim-foam-tape",
+    image: "products/car-trim-foam-tape",
   },
   {
     title: "کیف، کفش و صنایع کاغذی",
     text: "چسب دوطرفه سلولزی برای درب پاکت، جعبه کاغذی، کیف و کفش",
     category: "cellulose-double-sided-tape",
-    image: "products/nano-cellulose-double-sided-tape",
+    image: "products/cellulose-double-sided-tape",
   },
   {
     title: "تأسیسات و لوازم خانگی",
@@ -58,13 +58,13 @@ export const applications = [
     title: "کناف و ساختمان",
     text: "چسب کناف برای درز پنل، بتونه‌کاری و رنگ‌آمیزی",
     category: "joint-tape",
-    image: "products/knauf-joint-tape",
+    image: "products/drywall-joint-tape",
   },
   {
     title: "برق و سیم‌کشی",
     text: "چسب برق PVC در ضخامت‌های ۱۰۰ تا ۱۸۰ میکرون",
     category: "pvc-electrical-tape",
-    image: "products/qbono-pvc-electrical-tape",
+    image: "products/pvc-electrical-tape",
   },
 ] as const;
 

@@ -1,92 +1,5 @@
 {
   "_help": "key -> { src: file in assets/client-photos, rect: [left, top, width, height] in source pixels, fit: cover | contain | blur, bg: hex | auto }. Run `npm run images` after editing. Replace a crop with a high-resolution product photo by pointing src/rect at the new file.",
-  "products/nano-cellulose-double-sided-tape": {
-    "src": "11-nano-catalog-cellulose-opp-aluminium.jpg",
-    "rect": [
-      648,
-      92,
-      228,
-      232
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/nano-opp-glass-double-sided-tape": {
-    "src": "11-nano-catalog-cellulose-opp-aluminium.jpg",
-    "rect": [
-      650,
-      345,
-      226,
-      240
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/nano-double-sided-foam-tape": {
-    "src": "21-photo-nano-white-narrow-rolls.jpg",
-    "rect": [
-      127,
-      130,
-      640,
-      640
-    ],
-    "fit": "cover"
-  },
-  "gallery/nano-foam-catalog-photo": {
-    "src": "07-nano-catalog-foam-gergonne-knauf.jpg",
-    "rect": [
-      640,
-      72,
-      224,
-      256
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/gergonne-car-trim-foam-tape": {
-    "src": "07-nano-catalog-foam-gergonne-knauf.jpg",
-    "rect": [
-      648,
-      350,
-      216,
-      256
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/nano-wide-roll-double-sided-foam-tape": {
-    "src": "07-nano-catalog-foam-gergonne-knauf.jpg",
-    "rect": [
-      648,
-      636,
-      216,
-      262
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/knauf-joint-tape": {
-    "src": "07-nano-catalog-foam-gergonne-knauf.jpg",
-    "rect": [
-      648,
-      928,
-      216,
-      248
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/nano-acrylic-gel-double-sided-tape": {
-    "src": "09-nano-catalog-gel-masking-4970-4965.jpg",
-    "rect": [
-      648,
-      128,
-      195,
-      232
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
   "products/quick-tape-masking-tape": {
     "src": "35-photo-tesa-and-quick-masking-tape-hires.jpg",
     "rect": [
@@ -108,126 +21,25 @@
     "fit": "contain",
     "bg": "auto"
   },
-  "products/nano-4970-double-sided-tape": {
-    "src": "09-nano-catalog-gel-masking-4970-4965.jpg",
-    "rect": [
-      648,
-      655,
-      195,
-      240
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/nano-4965-double-sided-tape": {
-    "src": "09-nano-catalog-gel-masking-4970-4965.jpg",
-    "rect": [
-      648,
-      930,
-      195,
-      240
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/nano-crystal-packaging-tape": {
-    "src": "10-nano-catalog-crystal-duct-filament.jpg",
-    "rect": [
-      648,
-      84,
-      228,
-      232
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
   "products/quick-tape-cloth-duct-tape": {
-    "src": "10-nano-catalog-crystal-duct-filament.jpg",
+    "src": "63-silver-duct-roll.jpg",
     "rect": [
-      640,
-      346,
-      238,
-      240
+      0,
+      0,
+      730,
+      730
     ],
-    "fit": "contain",
-    "bg": "auto"
+    "fit": "cover"
   },
   "products/quick-tape-cross-weave-filament-tape": {
-    "src": "10-nano-catalog-crystal-duct-filament.jpg",
+    "src": "52-cross-weave-filament-roll.jpg",
     "rect": [
-      648,
-      625,
-      230,
-      262
+      0,
+      0,
+      554,
+      554
     ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/quick-tape-parallel-filament-tape": {
-    "src": "10-nano-catalog-crystal-duct-filament.jpg",
-    "rect": [
-      652,
-      920,
-      226,
-      262
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/qbono-6665-pet-red-double-sided-tape": {
-    "src": "01-qbono-6665-pet-red-liner.jpg",
-    "rect": [
-      150,
-      830,
-      500,
-      362
-    ],
-    "fit": "contain",
-    "bg": "#ffffff"
-  },
-  "products/qbono-pvc-electrical-tape": {
-    "src": "03-qbono-pvc-electrical-tape.jpg",
-    "rect": [
-      380,
-      20,
-      440,
-      440
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/qbono-4440-cellulose-double-sided-tape": {
-    "src": "04-qbono-4440-tissue-tape.jpg",
-    "rect": [
-      630,
-      880,
-      240,
-      270
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/qbono-2185-scrim-double-sided-tape": {
-    "src": "05-qbono-2185-scrim-tape.jpg",
-    "rect": [
-      192,
-      800,
-      330,
-      385
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "products/qbono-xpe-double-sided-foam-tape": {
-    "src": "06-qbono-xpe-foam-tape.jpg",
-    "rect": [
-      135,
-      40,
-      150,
-      250
-    ],
-    "fit": "contain",
-    "bg": "auto"
+    "fit": "cover"
   },
   "products/tesa-4965-double-sided-tape": {
     "src": "22-photo-tesa-4965-wide-roll.jpg",
@@ -339,39 +151,6 @@
     ],
     "fit": "cover"
   },
-  "gallery/qbono-pvc-electrical-colors": {
-    "src": "03-qbono-pvc-electrical-tape.jpg",
-    "rect": [
-      60,
-      30,
-      450,
-      300
-    ],
-    "fit": "contain",
-    "bg": "#ffffff"
-  },
-  "gallery/nano-packaging-tape-pair": {
-    "src": "12-nano-catalog-back-cover-contact.jpg",
-    "rect": [
-      520,
-      295,
-      265,
-      320
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
-  "gallery/nano-packaging-tape-machine-roll": {
-    "src": "12-nano-catalog-back-cover-contact.jpg",
-    "rect": [
-      50,
-      345,
-      240,
-      255
-    ],
-    "fit": "contain",
-    "bg": "auto"
-  },
   "gallery/tesa-white-cloth-tape": {
     "src": "16-photo-tesa-white-cloth-tape.jpg",
     "rect": [
@@ -429,16 +208,6 @@
       70,
       410,
       680
-    ],
-    "fit": "blur"
-  },
-  "gallery/shelf-foam-1mm-and-nano-glass-rolls": {
-    "src": "26-photo-shelf-foam-glass-cellulose-filament-rolls.jpg",
-    "rect": [
-      0,
-      30,
-      500,
-      600
     ],
     "fit": "blur"
   },
@@ -513,37 +282,191 @@
     "fit": "cover"
   },
   "categories/packaging-tape": {
-    "src": "12-nano-catalog-back-cover-contact.jpg",
+    "src": "53-colour-packaging-rolls.jpg",
     "rect": [
-      520,
-      295,
-      265,
-      320
+      0,
+      0,
+      1240,
+      1240
     ],
-    "fit": "contain",
-    "bg": "auto"
+    "fit": "cover"
   },
   "products/aluminum-foil-tape-50-micron": {
-    "src": "34-photo-aluminium-tapes.jpg",
+    "src": "50-aluminium-foil-roll.jpg",
     "rect": [
-      520,
-      70,
-      470,
-      470
+      0,
+      0,
+      1000,
+      1000
     ],
     "fit": "cover"
   },
   "products/aluminum-mesh-tape-170-micron": {
-    "src": "34-photo-aluminium-tapes.jpg",
+    "src": "51-aluminium-mesh-roll.jpg",
     "rect": [
-      100,
-      200,
-      500,
-      500
+      0,
+      0,
+      800,
+      800
     ],
     "fit": "cover"
   },
   "products/lohmann-duploflex-5-4-cliche-tape": {
+    "src": "56-lohmann-green-cliche-roll.jpg",
+    "rect": [
+      0,
+      0,
+      447,
+      447
+    ],
+    "fit": "contain",
+    "bg": "#ffffff"
+  },
+  "gallery/lohmann-duploflex-box-label": {
+    "src": "39-photo-lohmann-duploflex-box-white.jpg",
+    "rect": [
+      0,
+      250,
+      293,
+      293
+    ],
+    "fit": "cover"
+  },
+  "products/cellulose-double-sided-tape": {
+    "src": "41-white-tissue-double-sided-rolls.jpg",
+    "rect": [
+      0,
+      0,
+      554,
+      554
+    ],
+    "fit": "cover"
+  },
+  "products/wide-roll-double-sided-foam-tape": {
+    "src": "42-wide-jumbo-double-sided-rolls.jpg",
+    "rect": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "fit": "contain",
+    "bg": "#ffffff"
+  },
+  "products/acrylic-gel-double-sided-tape": {
+    "src": "45-clear-gel-red-liner-roll.jpg",
+    "rect": [
+      200,
+      215,
+      1220,
+      1220
+    ],
+    "fit": "cover"
+  },
+  "products/3330-acrylic-foam-tape": {
+    "src": "46-red-gel-mesh-rolls.jpg",
+    "rect": [
+      0,
+      0,
+      447,
+      447
+    ],
+    "fit": "cover"
+  },
+  "products/4965-double-sided-tape": {
+    "src": "47-thin-red-liner-roll.jpg",
+    "rect": [
+      0,
+      0,
+      1280,
+      1280
+    ],
+    "fit": "cover"
+  },
+  "products/4970-double-sided-tape": {
+    "src": "48-yellow-liner-double-sided-roll.jpg",
+    "rect": [
+      0,
+      0,
+      795,
+      1000
+    ],
+    "fit": "contain",
+    "bg": "#ffffff"
+  },
+  "products/2185-scrim-double-sided-tape": {
+    "src": "49-yellow-scrim-double-sided-rolls.jpg",
+    "rect": [
+      0,
+      0,
+      1000,
+      1000
+    ],
+    "fit": "cover"
+  },
+  "products/crystal-packaging-tape": {
+    "src": "53-colour-packaging-rolls.jpg",
+    "rect": [
+      0,
+      0,
+      1240,
+      1240
+    ],
+    "fit": "cover"
+  },
+  "products/opp-glass-double-sided-tape": {
+    "src": "62-glass-opp-wide-rolls.jpg",
+    "rect": [
+      0,
+      0,
+      466,
+      658
+    ],
+    "fit": "contain",
+    "bg": "#ffffff"
+  },
+  "products/double-sided-foam-tape": {
+    "src": "54-white-foam-narrow-rolls.jpg",
+    "rect": [
+      127,
+      130,
+      640,
+      640
+    ],
+    "fit": "cover"
+  },
+  "products/pvc-electrical-tape": {
+    "src": "60-black-pvc-electrical-roll-public-domain.jpg",
+    "rect": [
+      362,
+      0,
+      1500,
+      1500
+    ],
+    "fit": "cover"
+  },
+  "gallery/packaging-tape-machine-roll": {
+    "src": "12-nano-catalog-back-cover-contact.jpg",
+    "rect": [
+      50,
+      345,
+      240,
+      255
+    ],
+    "fit": "contain",
+    "bg": "auto"
+  },
+  "products/3m-cliche-tape": {
+    "src": "55-3m-red-liner-roll.jpg",
+    "rect": [
+      0,
+      0,
+      2500,
+      2500
+    ],
+    "fit": "cover"
+  },
+  "gallery/lohmann-duploflex-carton": {
     "src": "40-photo-lohmann-duploflex-box-wood.jpg",
     "rect": [
       0,
@@ -553,13 +476,75 @@
     ],
     "fit": "cover"
   },
-  "gallery/lohmann-duploflex-box-label": {
-    "src": "39-photo-lohmann-duploflex-box-white.jpg",
+  "products/pvc-electrical-tape-white": {
+    "src": "58-white-tape-rolls.jpg",
     "rect": [
       0,
-      250,
-      293,
-      293
+      0,
+      555,
+      320
+    ],
+    "fit": "contain",
+    "bg": "#ffffff"
+  },
+  "products/drywall-joint-tape": {
+    "src": "57-joint-tape-rolls.jpg",
+    "rect": [
+      0,
+      0,
+      554,
+      554
+    ],
+    "fit": "contain",
+    "bg": "#ffffff"
+  },
+  "products/4970-chinese-double-sided-tape": {
+    "src": "61-yellow-double-sided-rolls.jpg",
+    "rect": [
+      0,
+      0,
+      447,
+      447
+    ],
+    "fit": "cover"
+  },
+  "products/parallel-filament-tape": {
+    "src": "65-parallel-filament-roll.jpg",
+    "rect": [
+      0,
+      0,
+      280,
+      280
+    ],
+    "fit": "cover"
+  },
+  "gallery/car-trim-foam-rolls": {
+    "src": "43-green-liner-foam-rolls.jpg",
+    "rect": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "fit": "cover"
+  },
+  "products/car-trim-foam-tape": {
+    "src": "64-green-liner-black-foam-roll.jpg",
+    "rect": [
+      42,
+      42,
+      516,
+      516
+    ],
+    "fit": "cover"
+  },
+  "products/pe-double-sided-foam-tape": {
+    "src": "44-red-liner-black-foam-rolls.jpg",
+    "rect": [
+      20,
+      20,
+      960,
+      960
     ],
     "fit": "cover"
   }

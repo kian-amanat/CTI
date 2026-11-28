@@ -47,7 +47,7 @@ export const siteConfig = {
     bale: "https://ble.ir/+989121764980",
   },
   /** Brands that appear in the client's catalogs and shop photos. Shown as text, no logos. */
-  brands: ["tesa", "Lohmann", "3M", "NITTO", "QUICK TAPE", "KNAUF", "TOP TAPE"],
+  brands: ["tesa", "Lohmann", "3M", "NITTO", "QUICK TAPE", "TOP TAPE"],
 } as const;
 
 /** Main number for call buttons and structured data */

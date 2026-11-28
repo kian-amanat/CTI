@@ -211,7 +211,7 @@ const text = (t, font, fontfile, width, color = paper, rtl = true) =>
     .toBuffer();
 
 const W = 1200, H = 630;
-const shots = ["products/tesa-red-liner-double-sided-tape", "products/nano-double-sided-foam-tape", "products/tesa-4965-double-sided-tape"];
+const shots = ["products/tesa-red-liner-double-sided-tape", "products/double-sided-foam-tape", "products/tesa-4965-double-sided-tape"];
 const tiles = await Promise.all(
   shots.map(async (k, i) => {
     const size = [300, 250, 220][i];

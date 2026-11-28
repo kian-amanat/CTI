@@ -79,8 +79,21 @@ AddDefaultCharset UTF-8
   # 2c) Hidden files and folders (.git, .env, .DS_Store...) are never served; /.well-known/ (SSL checks) stays open
   RewriteRule (^|/)\.(?!well-known/) - [F]
 
+  # 2f) A product that was taken off the site
+  RewriteRule ^products/(qbono-)?6665-pet-red-double-sided-tape/?$ /categories/red-liner-double-sided-tape/ [R=301,L]
+
+  RewriteRule ^products/quick-tape-parallel-filament-tape/?$ /products/parallel-filament-tape/ [R=301,L]
+
+  # 2g) Product pages that were removed or renamed (old addresses had a "nano-" / "qbono-" prefix too)
+  RewriteRule ^products/(qbono-)?4440-cellulose-double-sided-tape/?$ /products/cellulose-double-sided-tape/ [R=301,L]
+  RewriteRule ^products/gergonne-car-trim-foam-tape/?$ /products/car-trim-foam-tape/ [R=301,L]
+  RewriteRule ^products/(qbono-)?xpe-double-sided-foam-tape/?$ /products/pe-double-sided-foam-tape/ [R=301,L]
+
   # 2d) Product addresses that used to start with a brand name (nano-..., qbono-...) lost that prefix
   RewriteRule ^products/(nano|qbono)-(.+)$ /products/$2 [R=301,L]
+
+  # 2e) The joint tape page no longer carries a brand name in its address
+  RewriteRule ^products/knauf-joint-tape/?$ /products/drywall-joint-tape/ [R=301,L]
 
   # 3) /index.html and /folder/index.html are the same page as / and /folder/: send people and Google to the clean URL
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
