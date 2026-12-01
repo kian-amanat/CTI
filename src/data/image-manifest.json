@@ -468,18 +468,19 @@
       658
     ],
     "color": "#f8f8f8",
-    "hash": "eb4fbaff"
+    "hash": "dd558d50"
   },
   "products/double-sided-foam-tape": {
-    "width": 640,
-    "height": 640,
+    "width": 800,
+    "height": 800,
     "sizes": [
       360,
       480,
-      640
+      640,
+      800
     ],
-    "color": "#685858",
-    "hash": "482a4290"
+    "color": "#f8f8f8",
+    "hash": "4e9b27eb"
   },
   "products/pvc-electrical-tape": {
     "width": 800,

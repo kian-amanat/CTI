@@ -38,8 +38,8 @@ export const siteConfig = {
   /** No public email and no Instagram: the client does not want them shown. */
   email: undefined as string | undefined,
   address: {
+    /** The one address used everywhere on the site (pages, footer, meta descriptions, structured data) */
     street: "تهران، خیابان فردوسی جنوبی، بالاتر از خیابان سخایی، پلاک ۱۹۱، فروشگاه هنر",
-    short: "تهران، خیابان فردوسی جنوبی، بالاتر از سخایی، پلاک ۱۹۱",
     locality: "تهران",
     region: "استان تهران",
     country: "IR",

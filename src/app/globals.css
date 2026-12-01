@@ -42,6 +42,7 @@
   --color-tape-deep: var(--tape-deep);
   --color-masking: var(--masking);
   --color-whatsapp: #1fa855;
+  --color-bale: #2fb84f;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-rise: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;

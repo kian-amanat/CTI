@@ -1,7 +1,7 @@
 import { PhoneIcon } from "lucide-react";
-import { primaryPhone } from "@/config/site";
+import { primaryPhone, siteConfig } from "@/config/site";
 import { buttonVariants } from "@/components/ui/button";
-import { WhatsAppIcon } from "@/components/site/brand-icons";
+import { BaleIcon, WhatsAppIcon } from "@/components/site/brand-icons";
 import { telHref, whatsappHref } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +55,30 @@ export function WhatsAppButton({ className, message, trackLabel, size = "md", to
     >
       <WhatsAppIcon className="size-5 text-whatsapp" />
       <span>پیام در واتساپ</span>
+    </a>
+  );
+}
+
+export function BaleButton({ className, trackLabel, size = "md", tone = "light" }: Props) {
+  return (
+    <a
+      href={siteConfig.social.bale}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track="bale"
+      data-track-label={trackLabel}
+      className={cn(
+        buttonVariants({ variant: "outline" }),
+        sizes[size],
+        "font-bold",
+        tone === "dark"
+          ? "border-paper/20 bg-transparent text-paper hover:border-paper/45 hover:bg-paper/10 hover:text-paper dark:bg-transparent"
+          : "border-ink/15 bg-card hover:border-ink/35 hover:bg-paper-deep",
+        className,
+      )}
+    >
+      <BaleIcon className="size-5 text-bale" />
+      <span>پیام در بله</span>
     </a>
   );
 }

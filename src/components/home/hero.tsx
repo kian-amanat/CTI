@@ -31,7 +31,7 @@ export function Hero() {
           <div data-hero-content>
             <p className="hero-fade inline-flex max-w-full items-center gap-2 rounded-full border border-paper/15 bg-paper/5 px-3.5 py-1.5 text-xs text-paper/80 sm:px-4 sm:text-sm">
               <MapPinIcon className="size-4 shrink-0 text-tape" />
-              {siteConfig.address.short}
+              {siteConfig.address.street}
             </p>
 
             <h1 id="hero-title" className="mt-6 font-black sm:mt-7">

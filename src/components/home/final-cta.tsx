@@ -1,6 +1,6 @@
 import { MapPinIcon } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { CallButton, WhatsAppButton } from "@/components/site/contact-buttons";
+import { BaleButton, CallButton, WhatsAppButton } from "@/components/site/contact-buttons";
 import { mapLinks } from "@/lib/format";
 
 export function FinalCta({ title = "قیمت روز را همین حالا بپرسید" }: { title?: string }) {
@@ -22,11 +22,12 @@ export function FinalCta({ title = "قیمت روز را همین حالا بپ�
           <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:justify-center">
             <CallButton size="lg" showNumber trackLabel="final-cta" className="w-full bg-ink shadow-none hover:bg-ink/85 sm:w-auto" />
             <WhatsAppButton size="lg" tone="dark" trackLabel="final-cta" className="w-full border-white/40 sm:w-auto" />
+            <BaleButton size="lg" tone="dark" trackLabel="final-cta" className="w-full border-white/40 sm:w-auto" />
           </div>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 text-sm text-white/85 sm:mt-10 sm:flex-row sm:gap-8">
             <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:underline">
               <MapPinIcon className="size-4 shrink-0" />
-              {siteConfig.address.short}
+              {siteConfig.address.street}
             </a>
           </div>
         </div>

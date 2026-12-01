@@ -415,7 +415,7 @@
     "fit": "cover"
   },
   "products/opp-glass-double-sided-tape": {
-    "src": "62-glass-opp-wide-rolls.jpg",
+    "src": "66-glass-opp-wide-rolls-brands.jpg",
     "rect": [
       0,
       0,
@@ -426,12 +426,12 @@
     "bg": "#ffffff"
   },
   "products/double-sided-foam-tape": {
-    "src": "54-white-foam-narrow-rolls.jpg",
+    "src": "43-green-liner-foam-rolls.jpg",
     "rect": [
-      127,
-      130,
-      640,
-      640
+      0,
+      0,
+      1024,
+      1024
     ],
     "fit": "cover"
   },

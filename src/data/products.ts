@@ -36,8 +36,8 @@ export type Product = {
   applications?: string[];
   /** Up to 4 key facts shown as cards at the top of the product page */
   highlights: Spec[];
-  /** Two short tags for product cards */
-  chips: [string, string];
+  /** One or two short tags for product cards */
+  chips: [string] | [string, string];
   tables: DataTable[];
   keywords: string[];
   /** Manifest key of the main photo */
@@ -150,7 +150,7 @@ export const products: Product[] = [
     ],
     keywords: ["فوم چسبدار دو طرفه", "چسب دوطرفه فوم", "چسب فوم دوطرفه", "چسب دوطرفه سفید و مشکی"],
     image: "products/double-sided-foam-tape",
-    imageAlt: "دو رول باریک چسب دوطرفه سفید",
+    imageAlt: "رول‌های چسب دوطرفه فوم مشکی با روکش سبز تیره در عرض‌های مختلف",
     featured: true,
   },
   {
@@ -874,20 +874,19 @@ export const products: Product[] = [
     shortName: "چسب بسته‌بندی",
     category: "packaging-tape",
     summary:
-      "چسب کریستال برای مصارف صنعتی و عمومی بسته‌بندی با چسبندگی و مقاومت کششی بسیار بالا؛ عرض ۴۸ میلی‌متر، طول ۹۰ یارد، ۳۶ حلقه در کارتن.",
+      "چسب کریستال برای مصارف صنعتی و عمومی بسته‌بندی با چسبندگی و مقاومت کششی بسیار بالا؛ عرض ۴۸ میلی‌متر و طول ۹۰ یارد.",
     description: [
       "چسب کریستال در کاتالوگ برای مصارف صنعتی و عمومی بسته‌بندی معرفی شده و ویژگی آن چسبندگی و مقاومت کششی بسیار بالاست.",
-      "عرض این چسب ۴۸ میلی‌متر و طول هر رول ۹۰ یارد (حدود ۸۲ متر) است و هر کارتن ۳۶ حلقه دارد. ابعاد دیگر در صورت درخواست قابل ارائه است.",
+      "عرض این چسب ۴۸ میلی‌متر و طول هر رول ۹۰ یارد (حدود ۸۲ متر) است. ابعاد دیگر در صورت درخواست قابل ارائه است.",
     ],
-    features: ["چسبندگی بسیار بالا", "مقاومت کششی بسیار بالا", "مصارف صنعتی و عمومی", "۳۶ حلقه در هر کارتن"],
+    features: ["چسبندگی بسیار بالا", "مقاومت کششی بسیار بالا", "مصارف صنعتی و عمومی"],
     applications: ["بسته‌بندی صنعتی", "بسته‌بندی عمومی"],
     highlights: [
       { label: "عرض", value: "۴۸ میلی‌متر" },
       { label: "طول رول", value: "۹۰ یارد" },
-      { label: "تعداد در کارتن", value: "۳۶ حلقه" },
     ],
-    chips: ["۴۸ میلی‌متر × ۹۰ یارد", "۳۶ حلقه در کارتن"],
-    tables: [sizes([["۴۸ میلی‌متر", "۹۰ یارد (حدود ۸۲ متر)", "۳۶ حلقه"]], undefined, AVAILABLE_ON_REQUEST)],
+    chips: ["۴۸ میلی‌متر × ۹۰ یارد"],
+    tables: [sizes([["۴۸ میلی‌متر", "۹۰ یارد (حدود ۸۲ متر)"]], ["عرض", "طول رول"], AVAILABLE_ON_REQUEST)],
     keywords: ["چسب بسته بندی", "چسب کریستال", "چسب کارتن"],
     image: "products/crystal-packaging-tape",
     imageAlt: "رول‌های چسب بسته‌بندی شفاف و رنگی",
@@ -1241,21 +1240,21 @@ export const products: Product[] = [
   },
   {
     slug: "tesa-orange-tape",
-    name: "نوار چسب نارنجی tesa (رول عریض)",
+    name: "نوار چسب نارنجی tesa (بکسلی)",
     shortName: "نارنجی tesa",
     category: "branded-tapes",
     brand: "tesa",
     summary:
-      "رول‌های عریض نوار چسب نارنجی tesa؛ روی هسته رول نام tesa و عبارت Made in EU چاپ شده است. مدل، عرض و طول رول را تلفنی بپرسید.",
+      "نوار چسب بکسلی نارنجی tesa؛ روی هسته رول نام tesa و عبارت Made in EU چاپ شده است. مدل، عرض و طول رول را تلفنی بپرسید.",
     description: [
-      "در تصویر دو رول عریض نوار چسب نارنجی دیده می‌شود. روی هسته رول‌ها نام tesa و عبارت Made in EU چاپ شده است.",
+      "در تصویر دو رول نوار چسب بکسلی نارنجی دیده می‌شود. روی هسته رول‌ها نام tesa و عبارت Made in EU چاپ شده است.",
       "مدل دقیق، عرض، طول رول و کاربرد این نوار را از کارشناسان بپرسید.",
     ],
-    features: ["برند tesa", "رنگ نارنجی", "رول عریض", "عبارت Made in EU روی هسته"],
+    features: ["برند tesa", "رنگ نارنجی", "بکسلی", "عبارت Made in EU روی هسته"],
     highlights: [
       { label: "برند", value: "tesa" },
       { label: "رنگ", value: "نارنجی" },
-      { label: "شکل عرضه", value: "رول عریض" },
+      { label: "شکل عرضه", value: "بکسلی" },
       { label: "عبارت روی هسته", value: "Made in EU" },
     ],
     chips: ["tesa", "نارنجی"],
@@ -1266,7 +1265,7 @@ export const products: Product[] = [
         rows: [
           ["برند", "tesa"],
           ["رنگ", "نارنجی"],
-          ["شکل عرضه", "رول عریض"],
+          ["شکل عرضه", "بکسلی"],
           ["عبارت روی هسته", "tesa - Made in EU"],
         ],
         note: "مدل، عرض، طول رول و مشخصات فنی را از کارشناسان بپرسید.",
@@ -1274,25 +1273,25 @@ export const products: Product[] = [
     ],
     keywords: ["نوار چسب نارنجی tesa", "چسب tesa", "چسب مارکدار"],
     image: "products/tesa-orange-tape",
-    imageAlt: "دو رول عریض نوار چسب نارنجی tesa",
+    imageAlt: "دو رول نوار چسب بکسلی نارنجی tesa",
   },
   {
     slug: "tesa-blue-tape",
-    name: "نوار چسب آبی tesa (رول باریک)",
+    name: "نوار چسب آبی tesa (بکسلی)",
     shortName: "آبی tesa",
     category: "branded-tapes",
     brand: "tesa",
     summary:
-      "رول‌های باریک نوار چسب آبی tesa؛ روی هسته رول نام tesa چاپ شده است. مدل، عرض و طول رول را تلفنی بپرسید.",
+      "نوار چسب بکسلی آبی tesa؛ روی هسته رول نام tesa چاپ شده است. مدل، عرض و طول رول را تلفنی بپرسید.",
     description: [
-      "در تصویر دو رول باریک نوار چسب آبی دیده می‌شود. روی هسته کاغذی رول‌ها نام tesa چاپ شده است.",
+      "در تصویر دو رول نوار چسب بکسلی آبی دیده می‌شود. روی هسته کاغذی رول‌ها نام tesa چاپ شده است.",
       "مدل دقیق، عرض، طول رول و کاربرد این نوار را از کارشناسان بپرسید.",
     ],
-    features: ["برند tesa", "رنگ آبی", "رول باریک", "نام tesa روی هسته رول"],
+    features: ["برند tesa", "رنگ آبی", "بکسلی", "نام tesa روی هسته رول"],
     highlights: [
       { label: "برند", value: "tesa" },
       { label: "رنگ", value: "آبی" },
-      { label: "شکل عرضه", value: "رول باریک" },
+      { label: "شکل عرضه", value: "بکسلی" },
       { label: "هسته", value: "کاغذی (چاپ tesa)" },
     ],
     chips: ["tesa", "آبی"],
@@ -1303,7 +1302,7 @@ export const products: Product[] = [
         rows: [
           ["برند", "tesa"],
           ["رنگ", "آبی"],
-          ["شکل عرضه", "رول باریک"],
+          ["شکل عرضه", "بکسلی"],
           ["هسته رول", "کاغذی (چاپ tesa)"],
         ],
         note: "مدل، عرض، طول رول و مشخصات فنی را از کارشناسان بپرسید.",
@@ -1311,7 +1310,7 @@ export const products: Product[] = [
     ],
     keywords: ["نوار چسب آبی tesa", "چسب tesa", "چسب مارکدار"],
     image: "products/tesa-blue-tape",
-    imageAlt: "دو رول باریک نوار چسب آبی tesa",
+    imageAlt: "دو رول نوار چسب بکسلی آبی tesa",
   },
 ];
 

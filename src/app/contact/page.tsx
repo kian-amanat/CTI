@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "تماس با ما؛ استعلام قیمت چسب دوطرفه و نوار چسب صنعتی",
-  description: `برای استعلام قیمت روز چسب دوطرفه و نوار چسب صنعتی با ${siteConfig.legalName} تماس بگیرید یا پیام بدهید. آدرس: ${siteConfig.address.short}.`,
+  description: `برای استعلام قیمت روز چسب دوطرفه و نوار چسب صنعتی با ${siteConfig.legalName} تماس بگیرید یا پیام بدهید. آدرس: ${siteConfig.address.street}.`,
   path: "/contact/",
 });
 

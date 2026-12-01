@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "درباره ما؛ تهیه و عرضه برترین برندهای چسب دوطرفه",
-  description: `${siteConfig.legalName}: تهیه و عرضه چسب دوطرفه و نوار چسب صنعتی از برندهای tesa، Lohmann، 3M، NITTO و QUICK TAPE؛ ${siteConfig.address.short}.`,
+  description: `${siteConfig.legalName}: تهیه و عرضه چسب دوطرفه و نوار چسب صنعتی از برندهای tesa، Lohmann، 3M، NITTO و QUICK TAPE؛ ${siteConfig.address.street}.`,
   path: "/about/",
 });
 
